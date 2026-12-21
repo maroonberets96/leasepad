@@ -1,0 +1,9 @@
+plugins {
+    id "com.android.application" version "8.5.2" apply false
+}
+
+// Build output stays outside OneDrive so it doesn't sync thousands of temporary files.
+def outRoot = (System.getenv("USERPROFILE") ?: System.getProperty("user.home")) + "/AndroidBuild/out/leasepad"
+allprojects {
+    layout.buildDirectory.set(file("${outRoot}/${project.name}"))
+}
